@@ -51,3 +51,28 @@ export async function quickRegister(
   // await expect(page).not.toHaveURL(IDS_HOST_PATTERN);
   await expect(page).toHaveURL(new RegExp(`^${escapeRegExp(frontendOrigin)}`));
 }
+
+/**
+ * Picks the first real story-point config in the create form's dropdown.
+ * The select renders a disabled "Select a config" placeholder at index 0,
+ * and the actual configs arrive async over STOMP.
+ *
+ * The socket callback assigning storyPointConfigs runs outside Angular's
+ * change detection, so the options never render while the page is idle —
+ * ANY DOM event (typing, clicking) is needed to trigger CD. Each poll
+ * iteration types a junk char into #name to force a render; callers fill
+ * #name AFTER this helper, so the junk is overwritten.
+ */
+export async function selectFirstStoryPointConfig(page: Page): Promise<void> {
+  const configSelect = page.getByRole('combobox', {
+    name: 'Story point config',
+  });
+  await expect(async () => {
+    await page.locator('#name').pressSequentially('x');
+    await expect(
+      configSelect.locator('option:not([disabled])').first()
+    ).toBeAttached({ timeout: 1_000 });
+  }).toPass({ timeout: 20_000 });
+
+  await configSelect.selectOption({ index: 1 });
+}

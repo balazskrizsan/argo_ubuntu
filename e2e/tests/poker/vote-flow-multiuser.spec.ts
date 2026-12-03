@@ -1,7 +1,7 @@
 import { test, expect } from '../fixtures';
 import { type Page } from '@playwright/test';
 import { randomBytes } from 'crypto';
-import { quickRegister } from '../helpers';
+import { quickRegister, selectFirstStoryPointConfig } from '../helpers';
 
 /**
  * Two-user vote flow. The second user runs in a separate browser context
@@ -124,6 +124,11 @@ test.describe('poker flow (two users)', () => {
       await expect(
         page.getByRole('heading', { name: 'Create a poker' })
       ).toBeVisible();
+
+      // The form requires picking a story-point config — without it the
+      // backend rejects the create and the page never navigates away. Must
+      // run BEFORE filling the inputs: its reload-retry wipes the form.
+      await selectFirstStoryPointConfig(page);
 
       // One ticket-name field is rendered by ngOnInit; "Add more tickets"
       // x2 -> 3 fields total.
