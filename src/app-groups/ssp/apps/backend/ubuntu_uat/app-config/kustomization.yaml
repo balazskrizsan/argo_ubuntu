@@ -13,6 +13,7 @@ configMapGenerator:
   - name: backend-config
     namespace: ssp-uat
     literals:
+      - FRONTEND_FULL_HOST=https://smartscrumpoker.balazskrizsan.com/
       - NATIVE_REFLECTION_CONFIGURATION_GENERATOR_ENABLED=false
       - SERVER_ENV=UAT
       - SERVER_PORT=8080
