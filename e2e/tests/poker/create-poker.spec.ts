@@ -1,6 +1,6 @@
 import { test, expect } from '../fixtures';
 import { randomBytes } from 'crypto';
-import { quickRegister } from '../helpers';
+import { quickRegister, selectFirstStoryPointConfig } from '../helpers';
 
 test.describe('poker flow', () => {
   test('create poker and list it under My pokers', async ({ page }) => {
@@ -25,6 +25,11 @@ test.describe('poker flow', () => {
     await expect(
       page.getByRole('heading', { name: 'Create a poker' })
     ).toBeVisible();
+
+    // The form requires picking a story-point config — without it the
+    // backend rejects the create and the page never navigates away. Must
+    // run BEFORE filling the inputs: its reload-retry wipes the form.
+    await selectFirstStoryPointConfig(page);
 
     // The form: #name is the sprint name; exactly one ticket-name field is
     // rendered by ngOnInit -> no "Add more tickets" click needed.
