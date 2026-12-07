@@ -10,7 +10,7 @@ patches:
     patch: |-
       - op: replace
         path: /spec/template/spec/containers/0/image
-        value: kbalazsworks/smart_scrum_poker_v2_frontend:uat_commit_sha_short_fcbe0d2
+        value: kbalazsworks/smart_scrum_poker_v2_frontend:uat_commit_sha_short_e6c89ba
 
   - target: { group: "", version: "v1", kind: "Service", name: "frontend" }
     patch: |-

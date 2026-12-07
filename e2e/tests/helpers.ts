@@ -53,6 +53,95 @@ export async function quickRegister(
 }
 
 /**
+ * Waits until the navbar renders the Profile dropdown, which only happens
+ * once `isAuthenticated$` is true. AuthGuard-protected navigations are only
+ * safe after this point (see create-poker.spec.ts for the details).
+ */
+export async function expectLoggedIn(page: Page, nickname: string): Promise<void> {
+  await expect(
+    page.locator('a.nav-link.dropdown-toggle')
+  ).toContainText(`Profile (${nickname})`);
+}
+
+/**
+ * Navbar "Create poker" -> create-poker page -> "Create custom poker config"
+ * link -> /poker/config (the config create form).
+ */
+export async function openPokerConfigCreatePage(page: Page): Promise<void> {
+  await page.getByRole('link', { name: 'Create poker', exact: true }).click();
+  await expect(
+    page.getByRole('heading', { name: 'Create a poker' })
+  ).toBeVisible();
+  await page.getByRole('link', { name: 'Create custom poker config' }).click();
+  await expect(page).toHaveURL(/\/poker\/config$/);
+  await expect(
+    page.getByRole('heading', { name: 'Create Poker Configuration' })
+  ).toBeVisible();
+}
+
+/**
+ * Navbar Profile dropdown -> "My poker configs" -> /poker/my-configs.
+ */
+export async function openMyPokerConfigs(page: Page): Promise<void> {
+  // The template's sticky header slides out of the viewport when the page is
+  // scrolled down (the config form is long), and scrolling back via
+  // scrollIntoView doesn't bring the fixed header in -> the navbar click
+  // retries forever with "element is outside of the viewport". Scrolling the
+  // window to the top makes the header slide back in.
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.locator('a.nav-link.dropdown-toggle').click();
+  await page.getByRole('link', { name: 'My poker configs', exact: true }).click();
+  await expect(page).toHaveURL(/\/poker\/my-configs/);
+  await expect(
+    page.getByRole('heading', { name: 'My poker configs' })
+  ).toBeVisible();
+}
+
+/**
+ * Fills and submits the poker config form on /poker/config with a minimal
+ * valid config (1 size, 1 dimension, 1 points mapping). A dimension must be
+ * added AFTER the size so its size-value row is generated. The save reply
+ * does not navigate anywhere — validate the result on /poker/my-configs.
+ */
+export async function submitPokerConfigForm(page: Page, configName: string): Promise<void> {
+  await page.locator('#name').fill(configName);
+  await page.getByRole('button', { name: 'Add Size', exact: true }).click();
+  await page.getByPlaceholder('Size name (e.g., S, M, L)').fill('S');
+  await page.getByRole('button', { name: 'Add Dimension', exact: true }).click();
+  await page
+    .getByPlaceholder('Dimension name (e.g., uncertainty, complexity)')
+    .fill('complexity');
+  await page.getByRole('button', { name: 'Add Points Mapping', exact: true }).click();
+  await page.getByPlaceholder('Min', { exact: true }).fill('1');
+  await page.getByPlaceholder('Max', { exact: true }).fill('100');
+  await page.getByPlaceholder('Points', { exact: true }).fill('5');
+  await page.getByRole('button', { name: 'Save Configuration' }).click();
+}
+
+/**
+ * Asserts that the story-point-config dropdown on the create-poker page
+ * contains `configName`.
+ *
+ * CreateActionComponent sets `storyPointConfigs` from the socket reply
+ * WITHOUT calling ChangeDetectorRef.detectChanges() (unlike the config
+ * pages), and the RxStompService callbacks don't trigger Angular change
+ * detection — so the options only render after the next DOM event. Typing a
+ * junk char into #name on every poll iteration forces a CD cycle.
+ */
+export async function expectConfigOptionInDropdown(
+  page: Page,
+  configName: string
+): Promise<void> {
+  const option = page
+    .locator('#storyPointConfigId')
+    .locator('option', { hasText: configName });
+  await expect(async () => {
+    await page.locator('#name').pressSequentially('x');
+    await expect(option).toHaveCount(1, { timeout: 1_000 });
+  }).toPass();
+}
+
+/**
  * Picks the first real story-point config in the create form's dropdown.
  * The select renders a disabled "Select a config" placeholder at index 0,
  * and the actual configs arrive async over STOMP.
