@@ -1,0 +1,45 @@
+name: PR release title gate - shared
+
+on:
+  workflow_call:
+    inputs:
+      title:
+        required: true
+        type: string
+      required_env:
+        required: true
+        type: string
+    outputs:
+      should_run:
+        value: ${{ jobs.check.outputs.should_run }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      should_run: ${{ steps.check.outputs.should_run }}
+    steps:
+      - id: check
+        env:
+          PR_TITLE: ${{ inputs.title }}
+          REQUIRED_ENV: ${{ inputs.required_env }}
+        run: |
+          set -euo pipefail
+          matches_pattern=false
+          if [[ "$PR_TITLE" =~ ^release\(((LOCAL|PROD|UAT)(/(LOCAL|PROD|UAT))*)/release-[0-9]{4}-[0-9]{2}-[0-9]{2}\)$ ]]; then
+            matches_pattern=true
+          fi
+
+          contains_required_env=false
+          if [[ "$PR_TITLE" == *"$REQUIRED_ENV"* ]]; then
+            contains_required_env=true
+          fi
+
+          should_run=false
+          if [[ "$matches_pattern" == true && "$contains_required_env" == true ]]; then
+            should_run=true
+          fi
+
+          echo "matches_pattern=$matches_pattern"
+          echo "contains_required_env=$contains_required_env"
+          echo "should_run=$should_run" >> "$GITHUB_OUTPUT"
