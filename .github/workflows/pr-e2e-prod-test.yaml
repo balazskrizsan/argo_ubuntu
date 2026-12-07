@@ -26,12 +26,21 @@ on:
       - 'src/argo-apps/ubuntu/ssp--ubuntu--app.yaml'
       - '.github/workflows/pr-e2e-prod-test.yaml'
       - '.github/workflows/pr-e2e-stack-test.yaml'
+      - '.github/workflows/pr-release-title-check.yaml'
       - '.github/ci/**'
       - 'e2e/**'
   workflow_dispatch:
 
 jobs:
+  release-title-gate:
+    uses: ./.github/workflows/pr-release-title-check.yaml
+    with:
+      title: ${{ github.event.pull_request.title || '' }}
+      required_env: PROD
+
   deploy-stack:
+    needs: release-title-gate
+    if: ${{ needs.release-title-gate.outputs.should_run == 'true' }}
     uses: ./.github/workflows/pr-e2e-stack-test.yaml
     with:
       stack: prod
