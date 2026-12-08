@@ -33,6 +33,7 @@ on:
 
 jobs:
   release-title-gate:
+    if: ${{ github.event.pull_request.user.login == 'balazskrizsan' || (github.event_name == 'workflow_dispatch' && github.actor == 'balazskrizsan') }}
     uses: ./.github/workflows/pr-release-title-check.yaml
     with:
       title: ${{ github.event.pull_request.title || '' }}
