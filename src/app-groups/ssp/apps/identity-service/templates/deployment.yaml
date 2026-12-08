@@ -17,6 +17,30 @@ spec:
         app: ids-label
         service: ids
     spec:
+      initContainers:
+        # Fresh PV: ids-psql spends ~20-40s in initdb before postgres listens.
+        # Without this gate the EF migration fails instantly (connection
+        # refused) and the app keeps running broken (missing Keys table ->
+        # discovery endpoint 500) until the liveness probe eventually restarts
+        # it minutes later.
+        - name: wait-for-ids-psql
+          # Same image as the ids-psql pod -> zero extra pull on the node.
+          image: postgres:16.2
+          envFrom:
+            - configMapRef:
+                name: ids-config
+          command:
+            - sh
+            - -c
+            - |
+              cs=$(printf '%s' "$ConnectionStrings__DefaultConnection" | tr -d '"')
+              host=$(printf '%s' "$cs" | tr ';' '\n' | grep -iE '^(Host|Server)=' | head -n1 | cut -d= -f2)
+              port=$(printf '%s' "$cs" | tr ';' '\n' | grep -iE '^Port=' | head -n1 | cut -d= -f2)
+              host=${host:-ids-psql-service}
+              port=${port:-5432}
+              echo "waiting for ids-psql at $host:$port"
+              until pg_isready -h "$host" -p "$port" -t 2; do sleep 2; done
+              echo "ids-psql is accepting connections"
       containers:
         - name: ids
           image: placeholder:placeholder
