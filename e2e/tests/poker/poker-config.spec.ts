@@ -2,6 +2,7 @@ import { test, expect } from '../fixtures';
 import { randomBytes } from 'crypto';
 import {
   quickRegister,
+  randomNickname,
   expectLoggedIn,
   openPokerConfigCreatePage,
   openMyPokerConfigs,
@@ -20,7 +21,9 @@ test.describe('poker config', () => {
   test('create, update and delete a config via My poker configs', async ({ page }) => {
     // quickRegister + full CRUD flow needs way more than the default 30s.
     test.slow();
-    const nickname = hex();
+    // Nicknames must fit the ids 20-char limit -> randomNickname();
+    // config names have no such limit -> hex().
+    const nickname = randomNickname();
     const configName = hex();
     const configNameUpdated = hex();
     await quickRegister(page, nickname);
@@ -66,7 +69,7 @@ test.describe('poker config', () => {
   });
 
   test('the default config is listed in the create-poker dropdown', async ({ page }) => {
-    const nickname = hex();
+    const nickname = randomNickname();
     await quickRegister(page, nickname);
     await expectLoggedIn(page, nickname);
 
@@ -81,7 +84,7 @@ test.describe('poker config', () => {
 
   test('a freshly created config appears in the create-poker dropdown', async ({ page }) => {
     test.slow();
-    const nickname = hex();
+    const nickname = randomNickname();
     const configName = hex();
     await quickRegister(page, nickname);
     await expectLoggedIn(page, nickname);

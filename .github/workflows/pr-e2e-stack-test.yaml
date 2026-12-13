@@ -234,6 +234,20 @@ jobs:
           echo "== ids discovery =="
           curl -sk "https://identity-service.$BASE_DOMAIN/.well-known/openid-configuration" | head -c 400; echo
 
+      # IdentityServer-only tests: no frontend, no OIDC round trip — they hit
+      # the ids directly (login/register validation). BASE_DOMAIN is already
+      # in the env (Resolve stack config -> GITHUB_ENV) and its hosts entry
+      # is mapped above.
+      - name: Playwright e2e (ids)
+        if: hashFiles('e2e-ids/**') != ''
+        env:
+          E2E_IDS_BASE_URL: https://identity-service.${{ env.BASE_DOMAIN }}
+        run: |
+          cd e2e-ids
+          npm ci
+          npx playwright install --with-deps chromium
+          npx playwright test
+
       - name: Playwright e2e
         if: hashFiles('e2e/**') != ''
         run: |
@@ -252,6 +266,8 @@ jobs:
           path: |
             e2e/test-results/
             e2e/playwright-report/
+            e2e-ids/test-results/
+            e2e-ids/playwright-report/
           retention-days: 30
           if-no-files-found: ignore
 

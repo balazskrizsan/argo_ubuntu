@@ -1,6 +1,16 @@
 import { expect, type Page } from '@playwright/test';
+import { randomBytes } from 'crypto';
 
 const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/**
+ * Random nickname that fits the identity server's 20-character limit
+ * (the quick-register form rejects longer values). 10 random bytes as
+ * hex = exactly 20 chars, unique across CI runs.
+ */
+export function randomNickname(): string {
+  return randomBytes(10).toString('hex');
+}
 
 /**
  * Identity service hostnames per environment (see port-map.md):

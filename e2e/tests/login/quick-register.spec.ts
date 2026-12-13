@@ -1,12 +1,11 @@
 import { test, expect } from '../fixtures';
-import { randomBytes } from 'crypto';
-import { quickRegister } from '../helpers';
+import { quickRegister, randomNickname } from '../helpers';
 
 test.describe('frontend login flow', () => {
   test('quick-register, login and logout', async ({ page }) => {
-    // Random 32-char nickname (16 random bytes as hex -> always unique
-    // across CI runs), then the full login flow via the shared helper.
-    const nickname = randomBytes(16).toString('hex');
+    // Random nickname within the ids 20-char limit, then the full login
+    // flow via the shared helper.
+    const nickname = randomNickname();
     await quickRegister(page, nickname);
 
     // Logged in: the navbar profile dropdown shows the registered nickname.

@@ -1,12 +1,17 @@
 import { test, expect } from '../fixtures';
 import { randomBytes } from 'crypto';
-import { quickRegister, selectFirstStoryPointConfig } from '../helpers';
+import {
+  quickRegister,
+  randomNickname,
+  selectFirstStoryPointConfig,
+} from '../helpers';
 
 test.describe('poker flow', () => {
   test('create poker and list it under My pokers', async ({ page }) => {
     // Random 32-char strings (16 random bytes as hex -> always unique
-    // across CI runs, and a valid >5-char form value).
-    const nickname = randomBytes(16).toString('hex');
+    // across CI runs, and a valid >5-char form value). Nicknames must fit
+    // the ids 20-char limit, so those come from randomNickname().
+    const nickname = randomNickname();
     const pokerName = randomBytes(16).toString('hex');
     const ticketName = randomBytes(16).toString('hex');
     await quickRegister(page, nickname);
