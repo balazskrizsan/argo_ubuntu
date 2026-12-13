@@ -1,7 +1,11 @@
 import { test, expect } from '../fixtures';
 import { type Page } from '@playwright/test';
 import { randomBytes } from 'crypto';
-import { quickRegister, selectFirstStoryPointConfig } from '../helpers';
+import {
+  quickRegister,
+  randomNickname,
+  selectFirstStoryPointConfig,
+} from '../helpers';
 
 /**
  * Two-user vote flow. The second user runs in a separate browser context
@@ -90,9 +94,10 @@ test.describe('poker flow (two users)', () => {
 
     try {
       // Random 32-char strings (16 random bytes as hex -> always unique
-      // across CI runs, and a valid >5-char form value).
-      const ownerNickname = randomBytes(16).toString('hex');
-      const guestNickname = randomBytes(16).toString('hex');
+      // across CI runs, and a valid >5-char form value). Nicknames must
+      // fit the ids 20-char limit, so those come from randomNickname().
+      const ownerNickname = randomNickname();
+      const guestNickname = randomNickname();
       const pokerName = randomBytes(16).toString('hex');
       const ticketNames = [
         randomBytes(16).toString('hex'),
