@@ -1,5 +1,7 @@
 ### App ###
 !src/secerts/*.tpl
+symlinks
+symlinks/*
 
 ### Maven ###
 target/
