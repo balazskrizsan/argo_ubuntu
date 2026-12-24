@@ -252,8 +252,13 @@ jobs:
           npx playwright install --with-deps chromium
           npx playwright test
 
+      # E2E_MOCK_OAUTH_BASE_URL: the mock provider is reached through the
+      # ingress (443) like the browser does; without it atlassian-login.spec.ts
+      # falls back to the local-dev address (localhost.balazskrizsan.com:4120).
       - name: Playwright e2e
         if: hashFiles('e2e/**') != ''
+        env:
+          E2E_MOCK_OAUTH_BASE_URL: https://mock-oauth-provider.${{ env.BASE_DOMAIN }}
         run: |
           cd e2e
           npm ci
