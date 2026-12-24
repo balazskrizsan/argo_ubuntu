@@ -26,6 +26,12 @@ kind: Kustomization
 #   - fluent-bit/ubuntu_prod IS deployed for parity; its logstash output
 #     (logstash.elk.svc.cluster.local) does not exist in kind, so it retries
 #     in the background — pod logs are dumped by the workflow anyway.
+#   - mock-oauth-provider is CI-only (no ubuntu_* overlay): it stands in for
+#     Atlassian 3LO so the e2e "Login with Atlassian" flow runs without real
+#     Atlassian credentials. The ids Atlassian__* endpoints are pointed at it
+#     (authorize via the ingress host — the browser follows that redirect;
+#     token/userinfo via the in-cluster Service — the ids backchannel calls
+#     those). The workflow maps the mock host to 127.0.0.1 like the others.
 #
 # Image tags: the workflow appends an `images:` block to this file at runtime,
 # resolved from the PR diff (any overlay) with `ubuntu_prod` tags as fallback.
@@ -39,11 +45,26 @@ resources:
   - ../../apps/fluent-bit/ubuntu_prod
   - ../../apps/aws-services/ubuntu_prod
   - ../../apps/identity-service/ubuntu_prod
+  - ../../apps/mock-oauth-provider/templates
   - ../../apps/backend/ubuntu_prod
   - ../../apps/frontend/ubuntu_prod
 
 generatorOptions:
   disableNameSuffixHash: true
+
+configMapGenerator:
+  - name: mock-oauth-provider-config
+    literals:
+      - SPRING_APPLICATION_ENV=CI_PROD
+      - SERVER_SSL_ENABLED=false
+      - MOCK_OAUTH_CLIENT_ID=mock-client-id
+      - MOCK_OAUTH_CLIENT_SECRET=mock-client-secret
+      - MOCK_USER_ACCOUNT_ID=mock-account-id-0001
+      - MOCK_USER_NAME=MockAtlassianUser
+      - MOCK_USER_EMAIL=mock.atlassian.user@example.com
+      - MOCK_USER_NICKNAME=MockAtlassianUser
+      - MOCK_USER_PICTURE=https://example.com/avatar.png
+      - MOCK_REJECT_SILENT_PROMPT=false
 
 patches:
   # Prod terminates TLS upstream (no tls in the frontend ingress template);
@@ -77,6 +98,41 @@ patches:
       - op: replace
         path: /data/AwsServices__FullUrl
         value: "http://aws-services:4073/"
+      # Register the Atlassian external login against the CI-only mock
+      # provider (the handler only registers when ClientId/Secret are set).
+      # authorize is browser-facing -> ingress host; token/me are ids
+      # backchannel calls -> in-cluster Service.
+      - op: add
+        path: /data/Atlassian__ClientId
+        value: mock-client-id
+      - op: add
+        path: /data/Atlassian__ClientSecret
+        value: mock-client-secret
+      - op: add
+        path: /data/Atlassian__AuthorizationEndpoint
+        value: "https://mock-oauth-provider.smartscrumpoker.com/authorize"
+      - op: add
+        path: /data/Atlassian__TokenEndpoint
+        value: "http://mock-oauth-provider:4120/oauth/token"
+      - op: add
+        path: /data/Atlassian__UserInformationEndpoint
+        value: "http://mock-oauth-provider:4120/me"
+
+  - target: { group: "apps", version: "v1", kind: "Deployment", name: "mock-oauth-provider" }
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/image
+        value: kbalazsworks/smart_scrum_poker_v2_mock_oauth_provider:commit_sha_short_88ccd12
+
+  - target: { group: "networking.k8s.io", version: "v1", kind: "Ingress", name: "mock-oauth-provider" }
+    patch: |-
+      - op: replace
+        path: /spec/rules/0/host
+        value: mock-oauth-provider.smartscrumpoker.com
+      - op: replace
+        path: /spec/tls/0/hosts
+        value:
+          - mock-oauth-provider.smartscrumpoker.com
 
   - target: { group: "apps", version: "v1", kind: "Deployment", name: "ids" }
     patch: |-

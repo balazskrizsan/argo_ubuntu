@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mock-oauth-provider
+  labels:
+    app: mock-oauth-provider-label
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      service: mock-oauth-provider
+  template:
+    metadata:
+      labels:
+        app: mock-oauth-provider-label
+        service: mock-oauth-provider
+    spec:
+      containers:
+        - name: mock-oauth-provider
+          image: placeholder:placeholder
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+          resources:
+            requests:
+              cpu: 100m
+              memory: 100Mi
+            limits:
+              cpu: 200m
+              memory: 200Mi
+          envFrom:
+            - configMapRef:
+                name: mock-oauth-provider-config
+          env:
+            - name: spring.profiles.active
+              value: native

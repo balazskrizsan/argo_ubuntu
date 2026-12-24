@@ -1,7 +1,7 @@
 import { expect, type Page } from '@playwright/test';
 import { randomBytes } from 'crypto';
 
-const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+export const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /**
  * Random nickname that fits the identity server's 20-character limit
@@ -60,6 +60,41 @@ export async function quickRegister(
   // so the URL bounces back to the frontend origin: poll with toHaveURL.
   // await expect(page).not.toHaveURL(IDS_HOST_PATTERN);
   await expect(page).toHaveURL(new RegExp(`^${escapeRegExp(frontendOrigin)}`));
+}
+
+/**
+ * Full "Login with Atlassian" flow against the CI-only mock-oauth-provider
+ * (frontend -> ids login page -> mock /authorize -> /signin-atlassian ->
+ * external callback -> frontend auth-callback). The mock auto-approves the
+ * authorization, so no interaction is needed mid-chain. Returns with `page`
+ * back on the frontend, logged in as the mock user.
+ */
+export async function atlassianLogin(page: Page): Promise<void> {
+  await page.goto('/');
+
+  const frontendOrigin = new URL(page.url()).origin;
+
+  // Same navbar entry point as quickRegister: plain clickable div.
+  await page.getByText('Login', { exact: true }).click();
+
+  await expect(
+    page.getByText('Multi-login', { exact: false }).first()
+  ).toBeVisible();
+
+  // External provider link rendered by the ids login page
+  // (Pages/Account/Login/Index.cshtml -> /ExternalLogin/Challenge).
+  await page
+    .getByRole('link', { name: 'Login with Atlassian', exact: true })
+    .click();
+
+  // The redirect chain (ids challenge -> mock authorize -> signin-atlassian
+  // -> external callback -> OIDC authorize -> auth-callback) ends back on the
+  // frontend origin: poll with toHaveURL like quickRegister does. Generous
+  // timeout: the FIRST Atlassian login auto-provisions the local user in the
+  // ids (ExternalLogin/Callback), which is slow on a cold debug build.
+  await expect(page).toHaveURL(new RegExp(`^${escapeRegExp(frontendOrigin)}`), {
+    timeout: 30_000,
+  });
 }
 
 /**
