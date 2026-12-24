@@ -212,6 +212,7 @@ jobs:
           kubectl -n "$K8S_NAMESPACE" rollout status deployment/ids-psql       --timeout=180s 2>&1 | ts
           kubectl -n "$K8S_NAMESPACE" rollout status deployment/ids            --timeout=600s 2>&1 | ts
           kubectl -n "$K8S_NAMESPACE" rollout status deployment/aws-services   --timeout=300s 2>&1 | ts
+          kubectl -n "$K8S_NAMESPACE" rollout status deployment/mock-oauth-provider --timeout=300s 2>&1 | ts
           kubectl -n "$K8S_NAMESPACE" rollout status deployment/backend        --timeout=300s 2>&1 | ts
           kubectl -n "$K8S_NAMESPACE" rollout status deployment/frontend       --timeout=180s 2>&1 | ts
 
@@ -221,11 +222,14 @@ jobs:
           # The CI overlay runs the stack's real manifests/images, so its real
           # domains are mapped to the kind ingress on the runner — the baked
           # frontend JS and the ids issuer URL resolve unchanged.
+          # mock-oauth-provider.<base> is the CI-only stand-in for auth.atlassian.com:
+          # the browser must resolve it for the Atlassian login e2e authorize redirect.
           for h in \
             "$BASE_DOMAIN" \
             "api.$BASE_DOMAIN" \
             "identity-service.$BASE_DOMAIN" \
-            "api--aws-services.$BASE_DOMAIN"; do
+            "api--aws-services.$BASE_DOMAIN" \
+            "mock-oauth-provider.$BASE_DOMAIN"; do
             grep -q "$h" /etc/hosts || echo "127.0.0.1 $h" | sudo tee -a /etc/hosts
           done
 
@@ -278,7 +282,7 @@ jobs:
           kubectl -n "$K8S_NAMESPACE" get events --sort-by=.lastTimestamp | tail -40 || true
           echo "===== logs: secret-manager-job ====="
           kubectl -n "$K8S_NAMESPACE" logs job/secret-manager-job --tail=100 || true
-          for d in backend backend-psql ids ids-psql aws-services frontend; do
+          for d in backend backend-psql ids ids-psql aws-services mock-oauth-provider frontend; do
             echo "===== logs: $d ====="
             kubectl -n "$K8S_NAMESPACE" logs "deployment/$d" --all-containers --tail=80 || true
           done

@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mock-oauth-provider
+  labels:
+    app: mock-oauth-provider-label
+    service: mock-oauth-provider
+spec:
+  type: ClusterIP
+  selector:
+    app: mock-oauth-provider-label
+    service: mock-oauth-provider
+  ports:
+    - name: http
+      protocol: TCP
+      port: 4120
+      targetPort: 8080
