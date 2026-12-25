@@ -12,6 +12,7 @@ configMapGenerator:
       - SERVER_SSL_ENABLED=false
       - SPRING_APPLICATION_ENV=UAT
       - OIDC_INTROSPECTION_URI=http://ids:4044/connect/introspect
+      - SES_OUTBOX_ENABLED=true
       - NATIVE_REFLECTION_CONFIGURATION_GENERATOR_ENABLED=false
       - LOGBACK_LOG_TYPE=JSON
       - LOGBACK_LOGSTASH_ENABLED=false
