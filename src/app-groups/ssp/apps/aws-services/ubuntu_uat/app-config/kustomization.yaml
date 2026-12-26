@@ -10,6 +10,7 @@ configMapGenerator:
     namespace: ssp-uat
     literals:
       - SERVER_SSL_ENABLED=false
+      - SERVER_PORT=8080
       - SPRING_APPLICATION_ENV=UAT
       - OIDC_INTROSPECTION_URI=http://ids:4044/connect/introspect
       - SES_OUTBOX_ENABLED=true
