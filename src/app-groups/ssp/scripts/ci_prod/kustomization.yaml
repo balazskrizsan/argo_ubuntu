@@ -23,6 +23,11 @@ kind: Kustomization
 #   - secret-manager-rbac.yaml: the Job uses the `default` SA; the repo's
 #     cluster-config cannot be reused (its kustomization references a
 #     non-existent apps/common/templates dir).
+#   - aws-services gets SES_OUTBOX_ENABLED=true: outgoing SES mails are
+#     captured in an in-memory outbox (GET /api/v1/outbox/latest) instead of
+#     real delivery, so the quick-registration e2e can extract the completion
+#     link. Real prod never sets this flag, so the component and endpoint do
+#     not exist there.
 #   - fluent-bit/ubuntu_prod IS deployed for parity; its logstash output
 #     (logstash.elk.svc.cluster.local) does not exist in kind, so it retries
 #     in the background — pod logs are dumped by the workflow anyway.
@@ -87,6 +92,13 @@ patches:
       - op: add
         path: /data/FRONTEND_FULL_HOST
         value: "https://smartscrumpoker.com/"
+
+  # Enable the SES outbox capture in the kind cluster only (see header note).
+  - target: { group: "", version: "v1", kind: "ConfigMap", name: "aws-services-config" }
+    patch: |-
+      - op: add
+        path: /data/SES_OUTBOX_ENABLED
+        value: "true"
 
   # ids -> aws-services must stay in-cluster in kind: the prod value
   # (https://api--aws-services.smartscrumpoker.com/) resolves via pod DNS to

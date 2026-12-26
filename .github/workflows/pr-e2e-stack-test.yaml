@@ -259,6 +259,7 @@ jobs:
         if: hashFiles('e2e/**') != ''
         env:
           E2E_MOCK_OAUTH_BASE_URL: https://mock-oauth-provider.${{ env.BASE_DOMAIN }}
+          E2E_AWS_SERVICES_BASE_URL: https://api--aws-services.${{ env.BASE_DOMAIN }}
         run: |
           cd e2e
           npm ci
