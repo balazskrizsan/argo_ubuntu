@@ -84,19 +84,30 @@ test.describe('quick register completion flow (ses outbox)', () => {
     try {
       await expect(async () => {
         const response = await aws.get(`${awsServicesBaseUrl}/api/v1/outbox/latest`);
-        expect(response.ok()).toBeTruthy();
-        const body = await response.json();
+        const text = await response.text();
+        // The raw status+body is the only way to tell "no capture" (404)
+        // apart from security (401) or a render crash (500) in CI output.
+        const diag = `status=${response.status()} body=${text.slice(0, 500)}`;
+        console.log(`outbox poll: ${diag}`);
+        expect(response.ok(), `outbox not ok: ${diag}`).toBeTruthy();
+        const body = JSON.parse(text);
 
         // The template renders the recipient email; matching it protects
         // against picking up a mail from a parallel test run.
-        expect(body.data.html).toContain(email);
+        expect(
+          body.data.html,
+          `captured mail missing ${email}: ${diag}`
+        ).toContain(email);
 
         // The CTA href carries the JWT-bearing completion URL. The template
         // engine HTML-escapes it for attribute context (&#61; is '=', &amp;
         // is '&'); a real mail client decodes this while parsing, but we read
         // the raw HTML source, so decode the entities ourselves.
         const match = body.data.html.match(/href="([^"]*QuickRegisterFinish[^"]*)"/);
-        expect(match, 'completion URL not found in the captured mail').not.toBeNull();
+        expect(
+          match,
+          `completion URL not found in the captured mail: ${diag}`
+        ).not.toBeNull();
         completionUrl = match![1]
           .replace(/&#(\d+);/g, (_: string, code: string) =>
             String.fromCharCode(Number(code))
