@@ -98,7 +98,7 @@ patches:
     patch: |-
       - op: replace
         path: /data/AwsServices__FullUrl
-        value: "http://aws-services:4074/"
+        value: "http://aws-services:4074"
       # Register the Atlassian external login against the CI-only mock
       # provider (the handler only registers when ClientId/Secret are set).
       # authorize is browser-facing -> ingress host; token/me are ids
