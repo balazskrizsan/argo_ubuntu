@@ -1,0 +1,307 @@
+{
+  "cookies": [
+    {
+      "name": "_GRECAPTCHA",
+      "value": "09AKhCRwgdkrivF7ZXsma3kfLuAXNODSTq2ZwVonKc6bmyB1yN8dfD_3itIq9OWWq8fKqBuMeZVw6AmtuU0Q5R9Z0",
+      "domain": "www.recaptcha.net",
+      "path": "/recaptcha",
+      "expires": 1814389118.642616,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "Bifrost-Atl-Ctx-Cloud-Service-Provider",
+      "value": "AWS",
+      "domain": "jiratest-ssp-uat-manuallogin.atlassian.net",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "Atl-Ctx-Cloud-Service-Provider",
+      "value": "AWS",
+      "domain": ".jiratest-ssp-uat-manuallogin.atlassian.net",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Strict"
+    },
+    {
+      "name": "Bifrost-Atl-Ctx-Cloud-Service-Provider",
+      "value": "AWS",
+      "domain": "id.atlassian.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "atlassian.account.ffs.id",
+      "value": "a8df7fd5-7767-49ab-a186-c8626981c2aa",
+      "domain": "id.atlassian.com",
+      "path": "/",
+      "expires": 1830373116.96057,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "atlassian.account.xsrf.token",
+      "value": "989ca40f-0614-4257-8a82-961e87610c57",
+      "domain": "id.atlassian.com",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "ajs_anonymous_id",
+      "value": "%221b09af66-332f-4469-885a-caf1f199dcc5%22",
+      "domain": ".atlassian.com",
+      "path": "/",
+      "expires": 1830373122,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "__cuid",
+      "value": "cb0134b7-e1d4-4e1d-8ce3-d6b9ba4f0294",
+      "domain": "id.atlassian.com",
+      "path": "/",
+      "expires": 1833397122,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "__cuid",
+      "value": "cb0134b7-e1d4-4e1d-8ce3-d6b9ba4f0294",
+      "domain": ".atlassian.com",
+      "path": "/",
+      "expires": 1833397122,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "__cuid",
+      "value": "cb0134b7-e1d4-4e1d-8ce3-d6b9ba4f0294",
+      "domain": ".id.atlassian.com",
+      "path": "/",
+      "expires": 1833397122,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "g_state",
+      "value": "{\"i_l\":0,\"i_ll\":1798837118315,\"i_b\":\"l61pzI8G9ACiVq+JIGvXia53yjPgAuVgWa0jZS1WfAw\",\"i_e\":{\"enable_itp_optimization\":24},\"i_et\":1798837118315}",
+      "domain": "id.atlassian.com",
+      "path": "/",
+      "expires": 1814389118,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "__aid_user_id",
+      "value": "712020%3A3fa93195-67e1-45cb-b0e0-af9bf20ca973",
+      "domain": ".atlassian.com",
+      "path": "/",
+      "expires": 1801429123.179685,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "atlassian.account.xsrf.token",
+      "value": "5c3c913e-29e6-4afd-bd43-0ff9caea5f1a",
+      "domain": "jiratest-ssp-uat-manuallogin.atlassian.net",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "cloud.session.token",
+      "value": "eyJraWQiOiJnZW5lcmljLWtleXBhaXIvc2Vzc2lvbi1zZXJ2aWNlL3NpZ25pbmcta2V5LS1iOGpxc2RydnU2aWNlMG9hIiwiYWxnIjoiUlMyNTYifQ.eyJhc3NvY2lhdGlvbnMiOltdLCJzdWIiOiI3MTIwMjA6M2ZhOTMxOTUtNjdlMS00NWNiLWIwZTAtYWY5YmYyMGNhOTczIiwiZW1haWxEb21haW4iOiJnbWFpbC5jb20iLCJpbXBlcnNvbmF0aW9uIjpbXSwiY3JlYXRlZCI6MTc5ODgzNzEyMSwicmVmcmVzaFRpbWVvdXQiOjE3OTg4Mzc3MjQsInZlcmlmaWVkIjp0cnVlLCJpc3MiOiJnZW5lcmljLWtleXBhaXIvc2Vzc2lvbi1zZXJ2aWNlIiwiZG9tYWlucyI6WyJpZC5hdGxhc3NpYW4uY29tIl0sInNlc3Npb25JZCI6ImFhMzJiYWJiLWM4YTktNGUxNi1iMDU4LWJlNDhmY2Q1NDEyNyIsInN0ZXBVcHMiOltdLCJhdWQiOiJpZGVudGl0eSIsIm5iZiI6MTc5ODgzNzEyNCwiZXhwIjoxODAxNDI5MTI0LCJpYXQiOjE3OTg4MzcxMjQsImVtYWlsIjoiamlyYXRlc3Rzc3ArdWF0QGdtYWlsLmNvbSIsImp0aSI6ImFhMzJiYWJiLWM4YTktNGUxNi1iMDU4LWJlNDhmY2Q1NDEyNyJ9.bDZ_X-koc5j09iO06vx6oG6_R-sfLUcbYaOk4LKNeQ0INsgjm2SEhsqRVOl_2PQf0zn0mBFamNv0m-nceTavPPUGPv378hdWYvy6w2x68t1ksKpt3ACuwhL-SWaQVx-jidY-3Y-bmfK3aSeanH-E4AUNfJjO9zGgLrtaRthtUdnsQT7U8hOwyCdlM5TYNso5yXIYD8KyrZjwtH76QqOh6EEW4wAEePK0zJ5XeHFxKxaVAi_Rk3jMcqJgsIGCIA8DW1GXhrGyeDc9ZZxOV5k3wn1wOicFhn76VqR9eau1BChbUD22sxHZb1VhlO1oIA7UCEX5U-uW39RQpWSKwl9olA",
+      "domain": "id.atlassian.com",
+      "path": "/",
+      "expires": 1801429123.179573,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "atlassian.xsrf.token",
+      "value": "d9e46887a8e23c7b03b9265c39b49c63b21d9e09_lin",
+      "domain": "jiratest-ssp-uat-manuallogin.atlassian.net",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "ajs_anonymous_id",
+      "value": "%2202802ca1-316c-469d-baa3-71aa7ca1745e%22",
+      "domain": ".jiratest-ssp-uat-manuallogin.atlassian.net",
+      "path": "/",
+      "expires": 1830373383,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "user_seg_redirect_checked",
+      "value": "true",
+      "domain": "jiratest-ssp-uat-manuallogin.atlassian.net",
+      "path": "/",
+      "expires": 1801429383,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "Strict"
+    },
+    {
+      "name": "atl-bsc-consent-token-fallback",
+      "value": "0030000001",
+      "domain": "jiratest-ssp-uat-manuallogin.atlassian.net",
+      "path": "/",
+      "expires": 1830373130,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "atl-bsc-consent-token",
+      "value": "0030000001",
+      "domain": "jiratest-ssp-uat-manuallogin.atlassian.net",
+      "path": "/",
+      "expires": 1798840730,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "atl-bsc-show-banner",
+      "value": "0",
+      "domain": "jiratest-ssp-uat-manuallogin.atlassian.net",
+      "path": "/",
+      "expires": 1798840730,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "atl-bsc-banner-dismissed-time",
+      "value": "1798837130636",
+      "domain": "jiratest-ssp-uat-manuallogin.atlassian.net",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "atl-sticky-version",
+      "value": "%7B%22currentVersion%22%3A%221.540879.0-b69a36ec6cfada%22%2C%22currentVersionExpiry%22%3A%221798930983318%22%7D",
+      "domain": "jiratest-ssp-uat-manuallogin.atlassian.net",
+      "path": "/",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "tenant.session.token",
+      "value": "eyJraWQiOiJnZW5lcmljLWtleXBhaXIvc2Vzc2lvbi1zZXJ2aWNlL3NpZ25pbmcta2V5LS1hNzRydDI3NjVwZmFtbGt1IiwiYWxnIjoiUlMyNTYifQ.eyJhc3NvY2lhdGlvbnMiOltdLCJzdWIiOiI3MTIwMjA6M2ZhOTMxOTUtNjdlMS00NWNiLWIwZTAtYWY5YmYyMGNhOTczIiwiZW1haWxEb21haW4iOiJnbWFpbC5jb20iLCJpbXBlcnNvbmF0aW9uIjpbXSwiY3JlYXRlZCI6MTc5ODgzNzEyMSwicmVmcmVzaFRpbWVvdXQiOjE3OTg4Mzc5ODUsInZlcmlmaWVkIjp0cnVlLCJpc3MiOiJnZW5lcmljLWtleXBhaXIvc2Vzc2lvbi1zZXJ2aWNlIiwic2Vzc2lvbklkIjoiYWEzMmJhYmItYzhhOS00ZTE2LWIwNTgtYmU0OGZjZDU0MTI3Iiwic3RlcFVwcyI6W10sImF1ZCI6ImF0bGFzc2lhbiIsIm5iZiI6MTc5ODgzNzM4NSwiZXhwIjoxODAxNDI5Mzg1LCJpYXQiOjE3OTg4MzczODUsImVtYWlsIjoiamlyYXRlc3Rzc3ArdWF0QGdtYWlsLmNvbSIsImp0aSI6ImFhMzJiYWJiLWM4YTktNGUxNi1iMDU4LWJlNDhmY2Q1NDEyNyJ9.jCs5q5DBYfMz0RITNrzSviWb4lXj5h-LwLL2xSyERuCBH96reSO7rEvX7lctGni3eQR4YyjEMCLpmUK5sl1l_FWvymUjV-DOKhcpapZ-Z9FYdEuQL8b_CsbH40QM2vcbFRX4pmUb987Lf19jKpzev0vGZqgS5IrzigAhtGNqzHbaJ54VQRBDNo7iWDHN-_jl3Bc-sBDmgwWTJq6X-WsiIqdoDKW2Irs1WLO1pEdVacbMGXwdgANR7DVbDz7K6XsDYrz4uTnUFRJvHRxZ-2Ofep9D9e8zz72mFieX3RRD5NZmRxwhD0W_vCLwla8CcCssf9n_xlt1uPN-N3kb-GFLjA",
+      "domain": "jiratest-ssp-uat-manuallogin.atlassian.net",
+      "path": "/",
+      "expires": 1801429384.254483,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "https://jiratest-ssp-uat-manuallogin.atlassian.net",
+      "localStorage": [
+        {
+          "name": "__storejs_jira-software-view-settings_view-settings-jsw-backlog-2",
+          "value": "{\"showQuickFilters\":false,\"showCompactMode\":false,\"isFullscreen\":false,\"cardExtraFields\":{},\"showEpicPanel\":false,\"showVersionPanel\":false,\"showEpics\":true,\"showStatuses\":true,\"showVersions\":true,\"showDaysInColumn\":true,\"showEstimate\":true,\"showIssueLinksStats\":false,\"showIssueKey\":true,\"showIssueType\":true,\"showAssignee\":true,\"showPriority\":true,\"showDevelopment\":true,\"showDueDate\":true,\"showLabels\":true,\"showCardCovers\":true,\"showBoardName\":true,\"showEmptySprint\":true,\"showAgentSessions\":true}"
+        },
+        {
+          "name": "awc.session.id",
+          "value": "1798837125111"
+        },
+        {
+          "name": "statsig.session_id.2440123593",
+          "value": "{\"sessionID\":\"f181b20a-2fdc-45e4-9a5e-e1dbe22f4bb6\",\"startTime\":1798837115578,\"lastUpdate\":1798837384489}"
+        },
+        {
+          "name": "awc.ui.viewed.last.sent",
+          "value": "{\"712020:3fa93195-67e1-45cb-b0e0-af9bf20ca973\":{\"5d8fb796-c18c-4e18-98d6-62ff1122a393\":{\"jira-software\":1798837129032}}}"
+        },
+        {
+          "name": "awc.session.expiry",
+          "value": "1798839182782"
+        },
+        {
+          "name": "ajs_anonymous_id",
+          "value": "\"02802ca1-316c-469d-baa3-71aa7ca1745e\""
+        }
+      ]
+    },
+    {
+      "origin": "https://id.atlassian.com",
+      "localStorage": [
+        {
+          "name": "statsig.session_id.3569395337",
+          "value": "{\"sessionID\":\"f14e8953-7c4c-47af-b995-c28d9b433a3c\",\"startTime\":1798837117857,\"lastUpdate\":1798837122446}"
+        },
+        {
+          "name": "statsig.stable_id.2226781401",
+          "value": "\"a9164877-e0aa-486e-be06-a215aa200bd5\""
+        },
+        {
+          "name": "__cuid",
+          "value": "cb0134b7-e1d4-4e1d-8ce3-d6b9ba4f0294"
+        },
+        {
+          "name": "statsig.session_id.2226781401",
+          "value": "{\"sessionID\":\"1839cda0-af15-4fe3-aee5-ffe4e2962bcb\",\"startTime\":1798837121337,\"lastUpdate\":1798837121925}"
+        },
+        {
+          "name": "awc.session.expiry",
+          "value": "1798838916968"
+        },
+        {
+          "name": "ajs_anonymous_id",
+          "value": "\"1b09af66-332f-4469-885a-caf1f199dcc5\""
+        },
+        {
+          "name": "awc.session.id",
+          "value": "1798837116968"
+        }
+      ]
+    },
+    {
+      "origin": "https://www.recaptcha.net",
+      "localStorage": [
+        {
+          "name": "rc::a",
+          "value": "ZHlkbGNoMTU3eXp6Ng=="
+        }
+      ]
+    }
+  ]
+}

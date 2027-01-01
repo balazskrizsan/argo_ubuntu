@@ -266,6 +266,25 @@ jobs:
           npx playwright install --with-deps chromium
           npx playwright test
 
+      # Jira plugin UAT suite — the only suite that leaves the kind cluster:
+      # it logs into the REAL Jira Cloud UAT site and drives the installed
+      # Forge app's sprint action. The plugin popup still targets
+      # smartscrumpoker.balazskrizsan.com, which is mapped to the kind
+      # ingress above, so the "Smart Scrum Poker" assertion is served by the
+      # CI frontend (ignoreHTTPSErrors covers the self-signed cert).
+      # Credentials are the baked-in dev/test account (env-var overridable);
+      # the committed .auth/jira-storage-state.json seeds the session and
+      # .auth/gmail-oauth.json lets the suite fetch an email-OTP through the
+      # Gmail API if Atlassian issues a challenge.
+      # UAT stack only: there is no prod Jira test site.
+      - name: Playwright e2e (jira plugin)
+        if: ${{ inputs.stack == 'uat' && hashFiles('e2e-jira-plugin-uat/**') != '' }}
+        run: |
+          cd e2e-jira-plugin-uat
+          npm ci
+          npx playwright install --with-deps chromium
+          npx playwright test
+
       # Videos are only recorded on retry attempts (video: 'on-first-retry'),
       # so test-results/ is empty on a clean pass -> if-no-files-found: ignore.
       - name: Upload Playwright results artifact
@@ -278,6 +297,8 @@ jobs:
             e2e/playwright-report/
             e2e-ids/test-results/
             e2e-ids/playwright-report/
+            e2e-jira-plugin-uat/test-results/
+            e2e-jira-plugin-uat/playwright-report/
           retention-days: 30
           if-no-files-found: ignore
 
