@@ -10,6 +10,7 @@ configMapGenerator:
     namespace: ssp-prod
     literals:
       - SERVER_SSL_ENABLED=false
+      - SERVER_PORT=8080
       - SPRING_APPLICATION_ENV=PROD
       - OIDC_INTROSPECTION_URI=http://ids:4043/connect/introspect
       - NATIVE_REFLECTION_CONFIGURATION_GENERATOR_ENABLED=false

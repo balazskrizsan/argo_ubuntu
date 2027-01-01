@@ -15,6 +15,14 @@ configMapGenerator:
   - name: ids-config
     namespace: ssp-prod
     literals:
+      # Real Atlassian 3LO provider — baked in as a demo until the values move to SOPS.
+      # CI overlays upsert these keys to point at the mock-oauth-provider.
+      - Atlassian__ClientId=kJdNUWqG15MJD8L8h3aG7fXONz63Qvhx
+      - Atlassian__ClientSecret=ATOAESMzZHexiCwqOphmy60CYdMvynh0Bs0YxofpYFz3F_hk7IbP-UdTbaDvxpTTNash983D5EEF
+      - Atlassian__CallbackPath=/signin-atlassian
+      - Atlassian__AuthorizationEndpoint=https://auth.atlassian.com/authorize
+      - Atlassian__TokenEndpoint=https://auth.atlassian.com/oauth/token
+      - Atlassian__UserInformationEndpoint=https://api.atlassian.com/me
       - Certificate__Password=password
       - Certificate__Path=keystore/certificate.pfx
       - Certificate__UseHttps=false
@@ -23,7 +31,7 @@ configMapGenerator:
       - IdentityServer__FrontendRedirectUri=https://smartscrumpoker.com/auth-callback
       - IdentityServer__IssuerUri=https://identity-service.smartscrumpoker.com/
       - IdentityServer__Port=8080
-      - IdentityServer_ForceHttpsRewrite=true
+      - IdentityServer__ForceHttpsRewrite=true
       - Logging__AppName=ssp_identity_service
       - Logging__LogstashEnabled=false
       - Logging__LogstashHost=disabled

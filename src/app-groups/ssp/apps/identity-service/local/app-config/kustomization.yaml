@@ -15,6 +15,14 @@ configMapGenerator:
   - name: ids-config
     namespace: ssp-local
     literals:
+      # Real Atlassian 3LO provider — baked in as a demo until the values move to SOPS.
+      # CI overlays upsert these keys to point at the mock-oauth-provider.
+      - Atlassian__ClientId=kJdNUWqG15MJD8L8h3aG7fXONz63Qvhx
+      - Atlassian__ClientSecret=ATOAESMzZHexiCwqOphmy60CYdMvynh0Bs0YxofpYFz3F_hk7IbP-UdTbaDvxpTTNash983D5EEF
+      - Atlassian__CallbackPath=/signin-atlassian
+      - Atlassian__AuthorizationEndpoint=https://auth.atlassian.com/authorize
+      - Atlassian__TokenEndpoint=https://auth.atlassian.com/oauth/token
+      - Atlassian__UserInformationEndpoint=https://api.atlassian.com/me
       - Certificate__Password=password
       - Certificate__Path=keystore/certificate.pfx
       - Certificate__UseHttps=false
@@ -23,10 +31,15 @@ configMapGenerator:
       - IdentityServer__FrontendRedirectUri=https://smartscrumpoker.localhost.balazskrizsan.com/auth-callback
       - IdentityServer__IssuerUri=https://ids--smartscrumpoker.localhost.balazskrizsan.com/
       - IdentityServer__Port=8080
-      - IdentityServer_ForceHttpsRewrite=true
+      - IdentityServer__ForceHttpsRewrite=true
       - Logging__AppName=ssp_identity_service
       - Logging__LogstashEnabled=false
       - Logging__LogstashHost=disabled
       - Logging__LogstashPort=1111
       - Logging__LogType=JSON
       - ASPNETCORE_ENVIRONMENT=LOCAL
+      # In-cluster Service address: pods can't resolve localhost.balazskrizsan.com
+      # to the host machine. Port 4073 is set by the aws-services local overlay;
+      # scheme is http because SERVER_SSL_ENABLED=false inside the cluster.
+      - AwsServices__FullUrl=http://aws-services:4073/
+      - Cookie__Domain=.localhost.balazskrizsan.com
