@@ -29,6 +29,8 @@ on:
       - '.github/workflows/pr-release-title-check.yaml'
       - '.github/ci/**'
       - 'e2e/**'
+      - 'e2e-ids/**'
+      - 'e2e-jira-plugin-uat/**'
   workflow_dispatch:
 
 jobs:

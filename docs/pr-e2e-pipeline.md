@@ -77,14 +77,23 @@ both; local-only changes trigger neither.
    etc.) are mapped to 127.0.0.1 on the
    runner so the baked frontend bundle and the ids issuer URL resolve
    to the kind ingress unchanged; then frontend + IDS discovery over HTTPS.
-8. **Playwright e2e** — runs the tests in `e2e/` (skipped if the dir is
-   absent): `npm ci` -> `playwright install --with-deps chromium` ->
-   `playwright test`. `E2E_BASE_URL` feeds `baseURL`
+8. **Playwright e2e** — three suites, each skipped when its dir is absent:
+   `npm ci` -> `playwright install --with-deps chromium` ->
+   `playwright test`. `e2e-ids/` hits the ids directly (login/register);
+   `e2e/` drives the frontend + mock OAuth (`E2E_MOCK_OAUTH_BASE_URL`,
+   `E2E_AWS_SERVICES_BASE_URL` injected). `E2E_BASE_URL` feeds `baseURL`
    (`https://smartscrumpoker.com` for prod,
    `https://smartscrumpoker.balazskrizsan.com` for uat) and the config
    sets `ignoreHTTPSErrors: true` for the self-signed cert. First spec:
    `e2e/tests/homepage.spec.ts` asserts the landing page renders the
    "Smart Scrum Poker" and "Smarter Estimations for Agile Teams" texts.
+   **UAT stack only:** `e2e-jira-plugin-uat/` logs into the real Jira
+   Cloud UAT site with the committed `.auth/jira-storage-state.json` /
+   baked-in test account (email-OTP via `.auth/gmail-oauth.json` + Gmail
+   API when challenged), opens the KAN Sprint 1 actions menu and invokes
+   the Forge app's "Estimate in Scrum Poker" action; the popup targets
+   the UAT frontend domain which resolves to the kind ingress, so its
+   "Smart Scrum Poker" heading assertion is served by the CI build.
 9. On failure: pods, events and container logs are dumped to the job log.
 
 ## Required GitHub secrets
